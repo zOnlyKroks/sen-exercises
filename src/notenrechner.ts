@@ -2,7 +2,7 @@
 
 export const BESTE_NOTE = 1.0;
 export const SCHLECHTESTE_NOTE = 5.0;
-export const BESTEHENSGRENZE = 3.0;
+export const BESTEHENSGRENZE = 4.0;
 
 export interface Leistung {
   note: number;
