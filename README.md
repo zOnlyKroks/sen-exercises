@@ -1,5 +1,7 @@
 # Notenrechner
 
+![CI](https://github.com/zOnlyKroks/sen-exercises/actions/workflows/ci.yml/badge.svg)
+
 Kleines TypeScript-Projekt für die Übung „Erste CI-Pipeline mit GitHub Actions“.
 
 Funktionen (`src/notenrechner.ts`):
