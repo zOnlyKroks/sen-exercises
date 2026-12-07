@@ -47,3 +47,12 @@ export function istBestanden(note: number): boolean {
   pruefeNote(note);
   return note <= BESTEHENSGRENZE;
 }
+
+export function notenstufe(note: number): string {
+  pruefeNote(note);
+  if (note <= 1.5) return "sehr gut";
+  if (note <= 2.5) return "gut";
+  if (note <= 3.5) return "befriedigend";
+  if (note <= BESTEHENSGRENZE) return "ausreichend";
+  return "nicht ausreichend";
+}
