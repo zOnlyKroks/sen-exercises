@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { gewichteterSchnitt, istBestanden } from "../src/notenrechner";
+import { gewichteterSchnitt, istBestanden, notenstufe } from "../src/notenrechner";
 
 describe("gewichteterSchnitt", () => {
   it("berechnet bei gleicher Gewichtung den einfachen Durchschnitt", () => {
@@ -54,5 +54,26 @@ describe("istBestanden", () => {
     { note: 5.0, erwartet: false },
   ])("Note $note -> bestanden: $erwartet", ({ note, erwartet }) => {
     expect(istBestanden(note)).toBe(erwartet);
+  });
+});
+
+describe("notenstufe", () => {
+  it.each([
+    { note: 1.0, erwartet: "sehr gut" },
+    { note: 1.5, erwartet: "sehr gut" },
+    { note: 1.6, erwartet: "gut" },
+    { note: 2.5, erwartet: "gut" },
+    { note: 2.6, erwartet: "befriedigend" },
+    { note: 3.5, erwartet: "befriedigend" },
+    { note: 3.6, erwartet: "ausreichend" },
+    { note: 4.0, erwartet: "ausreichend" },
+    { note: 4.3, erwartet: "nicht ausreichend" },
+    { note: 5.0, erwartet: "nicht ausreichend" },
+  ])("Note $note -> $erwartet", ({ note, erwartet }) => {
+    expect(notenstufe(note)).toBe(erwartet);
+  });
+
+  it("wirft bei ungültiger Note einen Fehler", () => {
+    expect(() => notenstufe(6.0)).toThrow(RangeError);
   });
 });
