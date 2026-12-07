@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: npm install
+          cache: npm
+      - run: npm ci
       - run: npm run lint
 
   test:
@@ -32,12 +33,20 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
+          cache: npm
 
       - name: Abhängigkeiten installieren
-        run: npm install
+        run: npm ci
 
       - name: Typen prüfen (Build)
         run: npm run typecheck
 
       - name: Tests ausführen
-        run: npm test
+        run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=testergebnisse.xml
+
+      - name: Testergebnisse hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testergebnisse-node-${{ matrix.node-version }}
+          path: testergebnisse.xml
